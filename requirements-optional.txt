@@ -1,0 +1,2 @@
+# Optional: enables the OWASP ZAP engine (requires a running ZAP daemon).
+zaproxy>=0.2.0

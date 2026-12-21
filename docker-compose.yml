@@ -1,0 +1,24 @@
+# AutoVAPT + OWASP ZAP stack. For authorized testing only.
+#
+# Usage:
+#   docker compose run --rm autovapt https://your-target --i-am-authorized --use-zap \
+#       --zap-url http://zap:8080 --zap-key changeme
+services:
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    command: >
+      zap.sh -daemon -host 0.0.0.0 -port 8080
+      -config api.key=changeme
+      -config api.addrs.addr.name=.*
+      -config api.addrs.addr.regex=true
+    ports:
+      - "8080:8080"
+
+  autovapt:
+    build: .
+    depends_on:
+      - zap
+    volumes:
+      - ./reports:/app/reports
+    # Override the default command on the CLI, e.g.:
+    #   docker compose run --rm autovapt https://target --i-am-authorized --use-zap --zap-url http://zap:8080 --zap-key changeme

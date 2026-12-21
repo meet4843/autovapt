@@ -1,0 +1,45 @@
+{
+  "target": "http://127.0.0.1:5000",
+  "scope_hosts": [],
+  "allow_subdomains": false,
+
+  "requests_per_second": 5.0,
+  "max_requests": 3000,
+  "timeout": 15.0,
+  "max_crawl_depth": 3,
+  "max_pages": 300,
+  "user_agent": "AutoVAPT/1.0 (+authorized-security-testing)",
+
+  "allow_active": true,
+  "allow_intrusive": false,
+  "allow_zap_active": false,
+  "verify_tls": true,
+  "follow_redirects": true,
+
+  "use_native": true,
+  "use_nuclei": true,
+  "use_zap": false,
+  "nuclei_path": "nuclei",
+  "nuclei_severity": "info,low,medium,high,critical",
+  "nuclei_templates": "",
+  "zap_api_url": "http://127.0.0.1:8080",
+  "zap_api_key": "",
+
+  "auth": {
+    "enabled": false,
+    "login_url": "",
+    "username": "",
+    "password": "",
+    "username_field": "username",
+    "password_field": "password",
+    "cookies": {},
+    "headers": {},
+    "logged_in_indicator": "",
+    "logged_out_indicator": ""
+  },
+
+  "output_dir": "reports",
+  "report_formats": ["pdf", "json"],
+  "organization": "Example Lab",
+  "tester": "Your Name"
+}

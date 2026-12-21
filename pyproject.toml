@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autovapt"
+version = "1.0.0"
+description = "Automated Web Application VAPT tool for authorized security testing (OWASP Top 10 2021)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "AutoVAPT" }]
+keywords = ["security", "vapt", "owasp", "pentest", "scanner", "nuclei", "zap"]
+dependencies = [
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "reportlab>=4.0",
+    "rich>=13.0",
+]
+
+[project.optional-dependencies]
+zap = ["zaproxy>=0.2.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+autovapt = "autovapt.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/meet4843/autovapt"
+
+[tool.setuptools]
+packages = ["autovapt", "autovapt.discovery", "autovapt.checks", "autovapt.engines", "autovapt.reporting"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

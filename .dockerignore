@@ -1,0 +1,12 @@
+.venv/
+.tools/
+reports/
+tests/
+labs/
+*.log
+__pycache__/
+*.pyc
+.git/
+.github/
+*.zip
+*.exe

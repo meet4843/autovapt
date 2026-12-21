@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Tooling / binaries (downloaded by setup scripts - never commit)
+.tools/
+*.exe
+nuclei_*.zip
+
+# Scan output
+reports/
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local config that may contain credentials
+config.local.json
